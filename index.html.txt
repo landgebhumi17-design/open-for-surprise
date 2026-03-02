@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ðŸ’– Important Question ðŸ’–</title>
+
+<style>
+body{
+    text-align:center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    color:white;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:100px;
+    font-size:40px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px hotpink; }
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    margin:20px;
+    cursor:pointer;
+    border:none;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background-color:#ff4d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform: scale(1.2);
+}
+
+#noBtn{
+    background-color:black;
+    color:white;
+    position:absolute;
+}
+
+img{
+    margin-top:30px;
+    width:250px;
+    border-radius:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>ðŸ’– Do You Love Me? ðŸ’–</h1>
+
+<button id="yesBtn" onclick="sayLove()">YES ðŸ˜</button>
+<button id="noBtn" onmouseover="moveButton()">NO ðŸ˜œ</button>
+
+<audio id="bgMusic" src="love.mp3"></audio>
+
+<script>
+
+function moveButton(){
+    var btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+function sayLove(){
+
+    document.body.innerHTML = `
+        <h1>ðŸ’˜ Yaaayyy ðŸ˜ðŸ’˜</h1>
+        <h2>I Love You Baby ðŸ’•</h2>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    `;
+
+    document.getElementById("bgMusic").play();
+}
+
+</script>
+
+</body>
+</html>
